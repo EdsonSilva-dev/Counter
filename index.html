@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edson Sousa ID:77530</title>
+
+
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Counter</h1>
+
+<!-- Counter display -->
+<span id="counter">0</span>
+
+<!-- Buttons -->
+<div class="btn-container">
+
+<button id="decrease" class="btn">
+<i class="fa-solid fa-minus"></i> Decrease
+</button>
+
+<button id="reset" class="btn">
+<i class="fa-solid fa-rotate"></i> Reset
+</button>
+
+<button id="increase" class="btn">
+<i class="fa-solid fa-plus"></i> Increase
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+// Counter variable
+let count = 0;
+
+// Get HTML elements
+const counter = document.getElementById("counter");
+const buttonContainer = document.querySelector(".btn-container");
+
+// Add event listener to the container (event delegation)
+buttonContainer.addEventListener("click", (e) => {
+
+    // Check if a button was clicked
+    if (e.target.classList.contains("btn")) {
+
+        // Determine which button was clicked
+        if (e.target.id === "increase") {
+            count++;
+        }
+        else if (e.target.id === "decrease") {
+            count--;
+        }
+        else if (e.target.id === "reset") {
+            count = 0;
+        }
+
+        // Update counter value on screen
+        counter.innerText = count;
+
+        // Change counter color depending on value
+        if (count > 0) {
+            counter.style.color = "green";
+        }
+        else if (count < 0) {
+            counter.style.color = "red";
+        }
+        else {
+            counter.style.color = "#222";
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
